@@ -38,8 +38,12 @@ function bootPhaserGame(): void {
   });
 }
 
+const nameInputEl = document.getElementById('input-student-name') as HTMLInputElement;
+nameInputEl.value = gameState.studentName;
+
 const clsButtons = document.querySelectorAll<HTMLButtonElement>('#class-selector .cls-btn');
 clsButtons.forEach((btn) => {
+  btn.classList.toggle('active', btn.dataset.cls === gameState.studentClass);
   btn.addEventListener('pointerdown', () => {
     clsButtons.forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
@@ -49,8 +53,8 @@ clsButtons.forEach((btn) => {
 });
 
 document.getElementById('btn-start-adventure')!.addEventListener('click', () => {
-  const nameInput = document.getElementById('input-student-name') as HTMLInputElement;
-  gameState.studentName = nameInput.value.trim() || '陳小明';
+  gameState.studentName = nameInputEl.value.trim() || '陳小明';
+  gameState.saveProfile();
   document.getElementById('hud-player-pill')!.textContent = `👦 ${gameState.studentClass} ${gameState.studentName}`;
   document.getElementById('title-overlay')!.classList.add('hidden');
   sound.success();

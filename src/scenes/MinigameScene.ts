@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { sound } from '../audio/RetroSound';
-import { V6_HOME_PROPS_SCALE, V6_LIGHT_MG_NPCS, V6_LIGHT_STREET_TILES } from '../gfx/v5RuntimeConfig';
+import { V6_HOME_PROPS_SCALE } from '../gfx/v5RuntimeConfig';
 import { MedalRank } from '../state/gameState';
 
 interface MinigameInitData {
@@ -9,8 +9,8 @@ interface MinigameInitData {
   onCancel: () => void;
 }
 
-const MG_MULT = V6_LIGHT_MG_NPCS ? 2 : 1;
-const STREET_TILE_MULT = V6_LIGHT_STREET_TILES ? 2 : 1;
+const MG_MULT = 0.5;
+const STREET_TILE_MULT = 0.5;
 
 export class MinigameScene extends Phaser.Scene {
   private taskId = '';
@@ -58,6 +58,12 @@ export class MinigameScene extends Phaser.Scene {
     exitBtn.on('pointerdown', () => {
       sound.pop();
       this.exitScene(false, 'none', 0);
+    });
+    this.input.keyboard?.once('keydown-ESC', () => {
+      if (!this.finished) {
+        sound.pop();
+        this.exitScene(false, 'none', 0);
+      }
     });
 
     switch (this.taskId) {

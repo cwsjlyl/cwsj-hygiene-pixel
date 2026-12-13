@@ -140,9 +140,13 @@ html, body {
   font-size: 14.5px;
   font-weight: 700;
   line-height: 1.45;
-  padding: 4px 0;
+  padding: 5px 6px;
+  border-radius: 8px;
   color: #f8fafc;
+  transition: background 0.15s;
 }
+.q-item.clickable { cursor: pointer; }
+.q-item.clickable:hover { background: rgba(56, 189, 248, 0.22); color: #fef08a; }
 .q-item.done { color: #34d399; text-decoration: line-through; opacity: 0.9; }
 
 #touch-controls { position: absolute; inset: 0; pointer-events: none; z-index: 19; }

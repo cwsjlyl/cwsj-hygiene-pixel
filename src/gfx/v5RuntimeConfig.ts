@@ -13,15 +13,9 @@ export const V6_STREET_PROPS_ATLAS: boolean = true;
 export const V6_STREET_PROPS_EXT: 'png' | 'webp' = 'webp';
 export const V6_LIGHT_STREET_TILES: boolean = false;
 export const V6_LIGHT_MG_NPCS: boolean = false;
-export const V5_VALID_STREET_PROPS: readonly string[] = [
-  'daipaidong',
-  'chachaanteng',
-  'footbridge',
-  'canal_bridge',
-  'park_tree',
-  'outdoor_dining_table',
-  'park_slide',
-  'park_swing',
-  'traffic_light',
-  'recycle_bins'
-];
+export const V5_VALID_STREET_PROPS: readonly string[] = ["daipaidong","chachaanteng","footbridge","canal_bridge","park_tree","outdoor_dining_table","park_slide","park_swing","traffic_light","recycle_bins"];
+
+// Appended by scripts/v9Rpg128Pipeline.mjs
+export const V9_RPG_128_ENABLED: boolean = true;
+export const V9_SPRITE_CELL: number = 128;
+export const V9_CHARACTER_KEYS: readonly string[] = ["hero","sister","classmate","mom","passerby","fehd","cleaner","nurse","grandma"];

@@ -2,6 +2,20 @@ import Phaser from 'phaser';
 
 const CRISP_FONT_STACK = '"PingFang HK", "Noto Sans TC", "Heiti TC", "Microsoft JhengHei", system-ui, sans-serif';
 
+const SPEAKER_PORTRAIT_MAP: Record<string, string> = {
+  hero: './assets/ui/portrait-rpg-hero.png?v=15',
+  mom: './assets/ui/portrait-rpg-mom.png?v=15',
+  sister: './assets/ui/portrait-rpg-sister.png?v=15',
+  passerby: './assets/ui/portrait-rpg-passerby.png?v=15',
+  fehd: './assets/ui/portrait-rpg-fehd.png?v=15',
+  classmate: './assets/ui/portrait-rpg-classmate.png?v=15',
+  cleaner: './assets/ui/portrait-rpg-cleaner.png?v=15',
+  nurse: './assets/ui/portrait-rpg-nurse.png?v=15',
+  grandma: './assets/ui/portrait-rpg-grandma.png?v=15'
+};
+
+export type PortraitRole = keyof typeof SPEAKER_PORTRAIT_MAP;
+
 export function installCrispChineseTextPatch(): void {
   const proto = Phaser.GameObjects.Text.prototype as unknown as {
     updateText: () => Phaser.GameObjects.Text;
@@ -82,32 +96,15 @@ export function sanitizeSpriteTextureAlpha(
   }
 }
 
-export function syncHeroPortraitToDom(scene: Phaser.Scene): void {
-  try {
-    if (!scene.textures.exists('hero')) return;
-    const tex = scene.textures.get('hero');
-    const firstFrame = tex.get(0);
-    const src = tex.getSourceImage() as HTMLImageElement | HTMLCanvasElement;
-    if (!src || !src.width || !src.height) return;
+export function setDialoguePortrait(role: PortraitRole = 'hero'): void {
+  const img = document.getElementById('dialogue-portrait') as HTMLImageElement | null;
+  if (!img) return;
+  img.src = SPEAKER_PORTRAIT_MAP[role] || SPEAKER_PORTRAIT_MAP.hero;
+}
 
-    const fw = firstFrame?.cutWidth || Math.floor(src.width / 4);
-    const fh = firstFrame?.cutHeight || Math.floor(src.height / 4);
-    const srcColX = src.width >= 448 ? fw : 0;
-
-    const c = document.createElement('canvas');
-    c.width = 160;
-    c.height = 160;
-    const ctx = c.getContext('2d');
-    if (!ctx) return;
-    ctx.imageSmoothingEnabled = false;
-    const cropH = Math.min(fh, Math.round(fw * 1.08));
-    ctx.drawImage(src, srcColX, 0, fw, cropH, 8, 6, 144, 148);
-    const url = c.toDataURL('image/png');
-
-    document.querySelectorAll<HTMLImageElement>('#dialogue-portrait, .hero-avatar, .cert-avatar').forEach((img) => {
-      img.src = url;
-    });
-  } catch (err) {
-    console.warn('[CrispVisuals] syncHeroPortraitToDom skipped:', err);
-  }
+export function syncHeroPortraitToDom(_scene?: Phaser.Scene): void {
+  const url = SPEAKER_PORTRAIT_MAP.hero;
+  document.querySelectorAll<HTMLImageElement>('#dialogue-portrait, .hero-avatar, .cert-avatar').forEach((img) => {
+    img.src = url;
+  });
 }
